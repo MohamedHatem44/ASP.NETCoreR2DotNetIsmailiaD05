@@ -179,6 +179,18 @@ public IActionResult PrimitiveModelBinding2(int empId)
 # 2️⃣ Multiple Parameters
 
 ```
+~/ModelBinding/PrimitiveModelBinding3/42?name=Ahmed
+~/ModelBinding/PrimitiveModelBinding3?id=42&name=Ahmed
+```
+
+```csharp
+ public IActionResult PrimitiveModelBinding3(int id, string name)
+ {
+     return Content($"Received ID: {id}, Name: {name}");
+ }
+```
+
+```
 ~/ModelBinding/PrimitiveModelBinding3?empId=42&name=Ahmed
 ```
 
@@ -194,11 +206,11 @@ public IActionResult PrimitiveModelBinding3(int empId, string name)
 # 3️⃣ Array Model Binding
 
 ```
-~/ModelBinding/ArrayModelBinding4?empId=45&colors=red&colors=blue
+~/ModelBinding/ArrayModelBinding5?empId=45&colors=red&colors=blue
 ```
 
 ```csharp
-public IActionResult ArrayModelBinding4(int empId, string[] colors)
+public IActionResult ArrayModelBinding5(int empId, string[] colors)
 {
     return Content($"Received Id: {empId}, Colors: {string.Join(", ", colors)}");
 }
@@ -209,11 +221,11 @@ public IActionResult ArrayModelBinding4(int empId, string[] colors)
 # 4️⃣ Dictionary / Collection Binding
 
 ```
-~/ModelBinding/CollectionsModelBinding5?phones[ahmed]=12&phones[ali]=456
+~/ModelBinding/DictionaryModelBinding6?phones[ahmed]=12&phones[ali]=456
 ```
 
 ```csharp
-public IActionResult CollectionsModelBinding5(Dictionary<string, int> phones)
+public IActionResult DictionaryModelBinding6(Dictionary<string, int> phones)
 {
     return Content($"Received Phones: {string.Join(", ", phones.Select(p => $"{p.Key}: {p.Value}"))}");
 }
@@ -240,11 +252,11 @@ public class Department
 ### Example
 
 ```
-~/ModelBinding/ComplexModelBinding5?id=5&name=HR
+~/ModelBinding/ComplexModelBinding7?id=5&name=HR
 ```
 
 ```csharp
-public IActionResult ComplexModelBinding5(Department department)
+public IActionResult ComplexModelBinding7(Department department)
 {
     return Content($"Received Department: {department.Name}, Id: {department.Id}");
 }
@@ -255,7 +267,7 @@ public IActionResult ComplexModelBinding5(Department department)
 # 6️⃣ Nested Complex Model Binding
 
 ```
-~/ModelBinding/ComplexModelBinding7?id=5&name=HR&employees[0].name=Ahmed
+~/ModelBinding/ComplexModelBinding8?id=5&name=HR&employees[0].name=Ahmed
 ```
 
 Model binder automatically binds nested Employees collection.
@@ -267,7 +279,7 @@ Model binder automatically binds nested Employees collection.
 Prevents Over-Posting Attack
 
 ```csharp
-public IActionResult ComplexModelBinding8(
+public IActionResult ComplexModelBinding9(
     [Bind(include:"Id, Name")] Department department)
 {
     return Content($"Received Department: {department.Name}");
@@ -279,7 +291,7 @@ public IActionResult ComplexModelBinding8(
 # 8️⃣ FromRoute
 
 ```csharp
-public IActionResult PrimitiveModelBinding9([FromRoute] int id)
+public IActionResult PrimitiveModelBinding10([FromRoute] int id)
 {
     return Content($"Received Id: {id}");
 }
@@ -290,7 +302,7 @@ public IActionResult PrimitiveModelBinding9([FromRoute] int id)
 # 9️⃣ FromQuery
 
 ```csharp
-public IActionResult PrimitiveModelBinding10([FromQuery] int id)
+public IActionResult PrimitiveModelBinding11([FromQuery] int id)
 {
     return Content($"Received Id: {id}");
 }

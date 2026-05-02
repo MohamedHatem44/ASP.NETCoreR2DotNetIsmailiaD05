@@ -39,9 +39,9 @@ namespace ASP.NETCoreD05.Controllers
         }
         /*------------------------------------------------------------------*/
         // ~/ModelBinding/PrimitiveModelBinding4?empId=1&name=John
-        public IActionResult PrimitiveModelBinding4(int empId)
+        public IActionResult PrimitiveModelBinding4(int empId, string name)
         {
-            return Content($"Received Employee ID: {empId}");
+            return Content($"Received Employee ID: {empId}, Name: {name}");
         }
         /*------------------------------------------------------------------*/
         // ~/ModelBinding/ArrayModelBinding5?empId=1&colors=Red&colors=Green&colors=Blue
